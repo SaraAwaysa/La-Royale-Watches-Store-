@@ -1,0 +1,101 @@
+<div class="admin-orders-wrapper">
+  <h1 class="page-title">🛠️ Admin - Customer Orders</h1>
+   <div class="toast-container" *ngIf="showToast">
+    <div class="toast show">
+      {{ toastMessage }}
+    </div>
+  </div>
+
+  <!-- Filter by status -->
+  <div class="filter-bar">
+    <label for="statusFilter" class="filter-label">Filter by status:</label>
+    <select id="statusFilter" [(ngModel)]="filterStatus" class="status-select">
+      <option value="ALL">All</option>
+      <option *ngFor="let status of statusOptions" [value]="status">{{ status }}</option>
+    </select>
+  </div>
+
+  <!-- Empty orders -->
+  <div *ngIf="orders.length === 0 && !loading" class="empty-orders">
+    <h2>No orders found 😔</h2>
+    <p>Looks like there are no customer orders yet.</p>
+  </div>
+    <div *ngIf="loading" class="empty-orders">
+    <h2>loading ⌛</h2>
+    <p>this will not take long.</p>
+  </div>
+
+  <!-- Customer orders list -->
+  <div *ngIf="orders.length > 0" class="customers-list">
+    <ng-container *ngFor="let order of orders">
+      <!-- Show customer only if they have orders matching the filter -->
+
+          <!-- Customer Header -->
+
+          <!-- Orders for this customer -->
+
+              <div *ngIf="filterStatus === 'ALL' || order.status === filterStatus" class="order-card">
+                <div class="order-info">
+                  <div class="order-info-top">
+                      <div>
+                        <h3>Order #{{ order.orderId }}</h3>
+                        <p>Placed on: {{ order.orderTime | date:'medium' }}</p>
+                        <p>Total Amount: <strong class="highlight">${{ order.totalAmount | number:'1.2-2' }}</strong></p>
+                      </div>
+                      <div class="barrier"></div>
+                      <div class="customer-header">
+                      <h2>customer name: {{ order.customerName }}</h2>
+
+                          <div>
+                            <p>Email: {{ order.customerEmail }}</p>
+                            <p>Phone: {{ order.customerPhone }}</p>
+                          </div>
+                        </div>
+
+
+                  </div>
+
+                  <!-- Status -->
+                  <p>Status:
+                    <ng-container *ngIf="!order.editingStatus">
+                      <strong [ngClass]="getStatusClass(order.status)">{{ order.status }}</strong>
+                    </ng-container>
+                    <ng-container *ngIf="order.editingStatus">
+                      <select [(ngModel)]="order.status" class="status-select">
+                        <option *ngFor="let status of statusOptions" [value]="status">{{ status }}</option>
+                      </select>
+                      <button class="edit-status-btn" (click)="saveStatus(order)">Save</button>
+                      <button class="cancel-status-btn" (click)="cancelEdit(order)">Cancel</button>
+                    </ng-container>
+                  </p>
+
+                  <!-- Edit Status Button -->
+                  <button *ngIf="canEditStatus && !order.editingStatus" class="edit-status-btn" (click)="order.editingStatus = true">
+                    Edit Status
+                  </button>
+
+                  <!-- Toggle button -->
+                  <button class="toggle-btn" (click)="toggleItems(order)">
+                    {{ order.showItems ? 'Hide Items' : 'Show Items' }}
+                  </button>
+                </div>
+
+                <!-- Order items -->
+                <div class="order-items" *ngIf="order.showItems" >
+                  <div *ngFor="let item of order.items" class="order-item-card" (click)="goToProduct(item)">
+                    <img [src]="item.images[0]" alt="{{ item.productName }}" class="order-item-image" />
+                    <div class="order-item-details">
+                      <h4>{{ item.productName }}</h4>
+                      <p>Brand: {{ item.brand }}</p>
+                      <p>Quantity: <strong>{{ item.quantity }}</strong></p>
+                      <p>Unit Price: <strong class="highlight">${{ (item.discountPrice ?? item.unitPrice) | number:'1.2-2' }}</strong></p>
+                      <p>Total: <strong class="highlight">${{ getItemTotal(item) | number:'1.2-2' }}</strong></p>
+                    </div>
+                  </div>
+                </div>
+
+              </div>
+
+    </ng-container>
+  </div>
+</div>

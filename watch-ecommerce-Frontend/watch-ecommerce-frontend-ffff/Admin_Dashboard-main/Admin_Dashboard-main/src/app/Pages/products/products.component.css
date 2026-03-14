@@ -1,0 +1,779 @@
+/* =========================
+   GLOBAL LAYOUT & CONTAINERS
+   ========================= */
+.product-container {
+  padding: 2rem;
+  max-width: 100%;
+  margin: auto;
+  font-family: 'Segoe UI', sans-serif;
+  background-color: transparent;
+}
+
+.wishlist-active {
+  color: red;           /* Heart turns red */
+  transform: scale(1.2); /* Slightly bigger */
+  transition: 0.2s;
+}
+.heart-icon {
+  transition: transform 0.2s ease;
+  font-size: 24px;
+  cursor: pointer;
+}
+.heart-icon.active {
+  color: red;
+  transform: scale(1.2);
+}
+.cart-icon {
+  transition: transform 0.2s ease, color 0.2s ease;
+  font-size: 24px;
+  cursor: pointer;
+}
+
+.cart-icon.active {
+  color: green;        /* Green when active */
+  transform: scale(1.2);
+}
+
+.cart-btn.active {
+  color: green; /* highlight color */
+  transform: scale(1.1);
+  transition: all 0.2s ease;
+}
+.cart-icon-btn svg {
+  fill: none;           /* default empty cart */
+  stroke: black;        /* outline */
+  stroke-width: 2;
+  transition: fill 0.3s, transform 0.2s;
+}
+
+.cart-icon-btn svg.filled {
+  fill: green;           /* highlighted when in cart */
+  stroke: green;
+  transform: scale(1.2); /* brief pop */
+}
+
+
+.stock-status {
+  width:90%;
+  font-size: 1.2rem;           /* match product price size */
+  font-weight: bold;            /* match product price */
+  color: #ffffff;               /* white text for contrast */
+  background-color: #dc3545;    /* bright red for visibility */
+  padding: 0 12px;              /* horizontal padding only */
+  border-radius: 8px;           /* match product price */
+  text-align: center;           /* center text */
+  display: inline-block;
+  text-transform: uppercase;    /* makes it more noticeable */
+  box-shadow: 0 0 6px rgba(220, 53, 69, 0.4); /* subtle glow */
+  line-height: 2rem;            /* ensure proper height alignment */
+  margin: auto;
+  margin-left:5px ;                  /* remove all vertical spacing */
+}
+.product-actions {
+  display: flex;         /* put buttons next to each other */
+  gap: 8px;              /* space between buttons */
+  align-items: center;   /* vertically center icons */
+}
+
+.icon-btn {
+  width: 40px;           /* bigger clickable square */
+  height: 40px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border: none;
+  background-color: transparent;
+  cursor: pointer;
+  border-radius: 6px;
+  transition: transform 0.2s; /* optional hover effect */
+}
+
+.icon-btn:hover {
+  transform: scale(1.1);   /* grow slightly on hover */
+}
+
+.icon-btn svg,
+.icon-btn .heart-icon {
+  width: 24px;            /* icon size */
+  height: 24px;
+  font-size: 24px;
+}
+.wishlist-btn .heart-icon {
+  position: relative;
+  top: -4px; /* move up by 4px; adjust as needed */
+  display: inline-block;
+}
+.product-actions {
+  display: flex;       /* place buttons next to each other */
+  gap: 8px;            /* spacing between buttons */
+  align-items: center; /* vertically align icons */
+}
+
+.icon-btn {
+  width: 40px;         /* clickable square */
+  height: 40px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  border-radius: 6px;
+  transition: transform 0.2s;
+}
+
+.icon-btn:hover {
+  transform: scale(1.1); /* slight grow on hover */
+}
+
+.icon-btn svg,
+.icon-btn .heart-icon {
+  width: 24px;
+  height: 24px;
+  font-size: 24px;
+}
+
+/* Move heart slightly up */
+.wishlist-btn .heart-icon {
+  position: relative;
+  top: -4px; /* adjust this value as needed */
+}
+
+.wishlist-btn .heart-icon {
+  position: relative;
+  top: -4px; /* optional */
+}
+
+/* Common emoji button style */
+.emoji-btn {
+  font-size: 1.8rem;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s, background-color 0.2s;
+  margin: 0 4px;
+  background-color: #f0f0f0;
+}
+
+.emoji-btn:hover {
+  transform: scale(1.2);
+  background-color: #ffe0b2;
+}
+
+.cart-btn {
+  color: #4a90e2;
+}
+
+.wishlist-btn span {
+  display: inline-block;
+  transition: transform 0.2s, color 0.2s;
+  color: #888888;
+}
+
+.wishlist-btn span.filled {
+  color: #e91e63;
+}
+
+.wishlist-btn:hover span {
+  transform: scale(1.3);
+  color: #ff4081;
+}
+
+.clickable {
+  cursor: pointer;       /* Shows the hand pointer on hover */
+  transition: transform 0.2s; /* Optional: smooth hover effect */
+}
+
+.clickable:hover {
+  transform: scale(1.02); /* Optional: slight scale up on hover for feedback */
+}
+
+.normal-grey-text {
+  font-weight: normal;       /* normal font weight */
+  color: #4a4a4a;            /* dark grey color */
+  font-size: 1.3rem;           /* standard readable size */
+  line-height: 1.5;          /* comfortable line height */
+}
+
+.icon-btn {
+  width: 50px;          /* bigger button square */
+  height: 50px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border: none;
+  background-color: transparent;
+  cursor: pointer;
+  border-radius: 6px;
+  transition: transform 0.2s;
+}
+
+.icon-btn:hover {
+  transform: scale(1.1); /* optional hover effect */
+}
+
+/* Make both icons bigger */
+.icon-btn svg,
+.icon-btn .heart-icon {
+  width: 32px;      /* new icon size */
+  height: 32px;
+  font-size: 32px;  /* for the heart emoji */
+}
+
+/* Slightly move heart up if desired */
+.wishlist-btn .heart-icon {
+  position: relative;
+  top: -4px; /* adjust to taste */
+}
+/* normal heart */
+.wishlist-btn .heart-icon {
+  position: relative;
+  top: -4px; /* optional: slightly raised */
+  font-size: 32px; /* normal size */
+  display: inline-block;
+  transition: transform 0.2s ease; /* smooth scaling */
+}
+
+/* smaller when active */
+.wishlist-btn .heart-icon.active {
+  transform: scale(0.85); /* shrink to 85% */
+}
+
+/* Common emoji button style */
+.emoji-btn {
+  font-size: 1.8rem;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s, background-color 0.2s, color 0.2s;
+  margin: 0 4px;
+  background-color: #f0f0f0;
+}
+
+.emoji-btn:hover {
+  transform: scale(1.2);
+  background-color: #ffe0b2;
+}
+
+/* Cart button highlighting */
+.cart-btn {
+  color: #4a90e2;
+}
+.cart-btn.added {
+  color: #ff9800; /* Highlight after adding */
+  background-color: #fff3e0;
+}
+
+/* Wishlist heart highlighting */
+.wishlist-btn span {
+  display: inline-block;
+  transition: transform 0.2s, color 0.2s;
+  color: #888888;
+}
+.wishlist-btn span.filled {
+  color: #e91e63;
+}
+.wishlist-btn:hover span {
+  transform: scale(1.3);
+  color: #ff4081;
+}
+
+
+/* ✨ Slide In + Fade Out Animations */
+@keyframes slideIn {
+  0% {
+    opacity: 0;
+    transform: translateX(100%);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes fadeOut {
+  0% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(100%);
+  }
+}
+
+
+.product-section {
+  display: flex;
+  align-items: flex-start;
+  gap: 2rem;
+  padding: 0;
+  max-width: 100%;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.product-grid {
+  display: flex;
+  flex-wrap: wrap;
+  row-gap: 50px;
+  column-gap: 5%;
+  width: 80%;
+  min-height: 80vh;
+  justify-content: center;
+}
+
+/* =========================
+   FILTER BAR
+   ========================= */
+.filter-bar {
+  width: 15%;
+  margin: 0;
+  padding: 1.5rem;
+  box-sizing: border-box;
+  background-color: #f2f2ed;
+  border-radius: 12px;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+.filter-bar h3 {
+  margin-bottom: 1rem;
+  font-size: 1.2rem;
+  color: #444;
+  border-bottom: 1px solid #ccc;
+  padding-bottom: 0.5rem;
+}
+
+.filter-bar label {
+  display: flex;
+  flex-direction: column;
+  font-size: 0.9rem;
+  color: #333;
+}
+
+.filter-bar label span {
+  margin-bottom: 4px;
+  font-weight: 500;
+}
+
+.checkbox-label {
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.filter-bar select,
+.filter-bar input[type="range"] {
+  padding: 4px 6px;
+  font-size: 0.85rem;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+
+.filter-bar input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+}
+
+/* =========================
+   SEARCH BAR
+   ========================= */
+.search-wrapper {
+  width: 60%;
+  margin: 0 auto 2rem auto;
+  position: relative;
+}
+
+.search-bar,
+.search-bar-with-icon {
+  display: block;
+  margin: 0 auto 2rem auto;
+  padding: 0.75rem 1.2rem;
+  width: 100%;
+  font-size: 1rem;
+  border: none;
+  border-radius: 12px;
+  background-color: #fff;
+  color: #232526;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  transition: all 0.3s ease;
+}
+
+.search-bar:focus,
+.search-bar-with-icon:focus {
+  outline: none;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+  transform: scale(1.02);
+}
+
+.search-bar-with-icon {
+  padding-left: 2.5rem;
+}
+
+.search-icon {
+  position: absolute;
+  top: 50%;
+  left: 16px;
+  transform: translateY(-50%);
+  font-size: 1.2rem;
+  color: #6C6652;
+  pointer-events: none;
+}
+
+/* =========================
+   PRODUCT CARDS
+   ========================= */
+.product-wrapper {
+  position: relative;
+  width: 25%;
+  height: 450px;
+  overflow: visible;
+  box-sizing: border-box;
+}
+
+.product-card {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 10px;
+  background: white;
+  box-sizing: border-box;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  transform-origin: center center;
+}
+
+.product-card:hover {
+  transform: scale(1.05);
+}
+
+.product-content {
+  transition: transform 0.3s ease;
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+
+.product-name {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #444;
+  margin-top: 20px;
+  margin-bottom: 10px;
+}
+
+.Price-quan-con {
+  width: 100%;
+  height: 20%;
+  position: absolute;
+  bottom: 25px;
+}
+
+.product-price {
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: #232526;
+  background-color: #EDEAE2;
+  padding: 6px 12px;
+  border-radius: 8px;
+  text-align: center;
+}
+
+/* =========================
+   IMAGE CAROUSEL
+   ========================= */
+.image-wrapper {
+  position: relative;
+  height: 50%;
+  width: 100%;
+  overflow: hidden;
+  transition: transform 0.3s ease;
+  scroll-behavior: smooth;
+}
+
+.image-strip {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  left: 0;
+  transition: transform 0.5s ease;
+}
+
+.image-strip img {
+  flex: 0 0 100%;
+  border-radius: 5px;
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  display: block;
+  margin: auto;
+}
+
+.carousel-arrow {
+  position: absolute;
+  top: 50%;
+  background: rgba(0,0,0,0.5);
+  color: white;
+  border: none;
+  font-size: 24px;
+  padding: 6px 8px;
+  cursor: pointer;
+  border-radius: 50%;
+  user-select: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  transform: translateY(-50%);
+  z-index: 20;
+}
+
+.product-card:hover .carousel-arrow,
+.carousel-arrow:hover {
+  opacity: 1;
+}
+
+.carousel-arrow.left { left: 5px; }
+.carousel-arrow.right { right: 5px; }
+
+/* =========================
+   PRODUCT HOVER STATE
+   ========================= */
+.product-card.hovered {
+  position: absolute;
+  left: 0;
+  z-index: 10;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+  transform: scaleX(1.15) translateY(-80px);
+  height: 115%;
+}
+
+.product-card.hovered .image-wrapper {
+  transform: scale(1.15);
+}
+
+.product-card.hovered .product-content {
+  transform: scaleX(0.87);
+}
+
+/* =========================
+   PAGINATION
+   ========================= */
+.change-page {
+  width: 100%;
+  margin-top: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.page-index {
+  font-size: 16px;
+  font-weight: bold;
+  color: #333;
+  border-radius: 10px;
+  background-color: rgba(0,0,0,0.1);
+  width: 40px;
+  height: 30px;
+  text-align: center;
+}
+
+/* =========================
+   BUTTONS
+   ========================= */
+.floating-add-button {
+  position: fixed;
+  top: 130px;
+  right: 20px;
+  font-size: 26px;
+  background-color: #A79F88;
+  color: #fff;
+  border: none;
+  border-radius: 50%;
+  width: 50px;
+  height: 50px;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+  z-index: 1000;
+}
+
+.floating-add-button:hover {
+  background-color: #948c76;
+  transform: scale(1.1);
+}
+
+/* =========================
+   FILTER BUTTONS
+   ========================= */
+.filter-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 1.5rem;
+}
+
+.filter-buttons button {
+  flex: 1;
+  padding: 10px 12px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+/* =========================
+   RESPONSIVE STYLES
+   ========================= */
+@media (max-width: 1200px) {
+  .product-wrapper { width: 30%; height: 400px; }
+  .filter-bar { width: 20%; }
+}
+
+@media (max-width: 992px) {
+  .product-wrapper { width: 45%; height: 400px; }
+  .filter-bar { width: 25%; padding: 1rem; }
+  .product-grid { width: 90%; column-gap: 3%; }
+  .search-wrapper { width: 80%; }
+}
+
+@media (max-width: 768px) {
+  .product-wrapper { width: 48%; height: 380px; }
+  .filter-bar { width: 30%; margin-bottom: 1.5rem; }
+  .search-wrapper { width: 90%; }
+}
+
+@media (max-width: 576px) {
+  .product-wrapper { width: 100%; height: 350px; }
+  .filter-bar { width: 100%; margin-bottom: 1.5rem; }
+  .product-grid { width: 100%; column-gap: 0; }
+  .search-wrapper { width: 100%; }
+  .Price-quan-con { bottom: 15px; }
+  .product-card.hovered { transform: scaleX(1) translateY(-50px); height: auto; }
+}
+
+
+.change-page {
+  width: 30%;
+  margin-top: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 200px;
+   margin-left: 16%;
+    position: relative;
+ }
+
+.carousel-arrowNP {
+  background: rgba(0,0,0,0.5);
+  color: white;
+  border: none;
+  font-size: 18px;
+  padding: 8px 10px;
+  cursor: pointer;
+  border-radius: 50%;
+  user-select: none;
+  transition: opacity 0.3s ease;
+  position: absolute;
+}
+.carousel-arrowNP.left { left: 5px; }
+.carousel-arrowNP.right { right: 5px; }
+.page-index {
+  font-size: 16px;
+  font-weight: bold;
+  color: #333;
+  border-radius: 10px;
+  background-color: rgba(0,0,0,0.1);
+  width: 40px;
+  height: 30px;
+  text-align: center;
+}
+
+
+/* Animations */
+@keyframes slideIn {
+  0% { opacity: 0; transform: translateX(100%); }
+  100% { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes fadeOut {
+  0% { opacity: 1; transform: translateX(0); }
+  100% { opacity: 0; transform: translateX(100%); }
+}
+
+.toast:hover {
+  transform: scale(1.05);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+}
+
+/* =========================
+   TOAST MESSAGES
+   ========================= */
+.toast-container {
+  position: fixed;
+  top: 20px;         /* distance from top */
+  right: 20px;       /* distance from right */
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  pointer-events: none; /* do not block clicks */
+}
+
+.toast {
+  min-width: 250px;
+  max-width: 350px;
+  padding: 14px 22px;
+  border-radius: 12px;
+  background: rgba(40, 40, 40, 0.85);
+  backdrop-filter: blur(6px);
+  color: #fff;
+  font-size: 16px;
+  font-weight: 500;
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.25);
+  opacity: 0;
+  transform: translateX(100%);
+  animation: slideIn 0.4s ease forwards, fadeOut 0.4s ease 2.6s forwards;
+  pointer-events: auto;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+/* Toast Variants */
+.toast-success { background: linear-gradient(135deg, #4CAF50, #2E7D32); }
+.toast-error   { background: linear-gradient(135deg, #E53935, #B71C1C); }
+.toast-warning { background: linear-gradient(135deg, #FFB300, #F57C00); color: #000; }
+.toast-info    { background: linear-gradient(135deg, #29B6F6, #0288D1); }
+
+/* Animations */
+@keyframes slideIn {
+  0% { opacity: 0; transform: translateX(100%); }
+  100% { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes fadeOut {
+  0% { opacity: 1; transform: translateX(0); }
+  100% { opacity: 0; transform: translateX(100%); }
+}
+
+.toast:hover {
+  transform: scale(1.05);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+}

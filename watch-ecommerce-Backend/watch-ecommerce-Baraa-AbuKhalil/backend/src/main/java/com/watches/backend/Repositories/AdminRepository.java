@@ -1,0 +1,16 @@
+package com.watches.backend.Repositories;
+
+import com.watches.backend.model.Admin;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.JpaSpecificationExecutor;
+import org.springframework.stereotype.Repository;
+import java.util.List;
+
+@Repository
+public interface AdminRepository extends JpaSpecificationExecutor<Admin>, JpaRepository<Admin, Long> {
+
+    Admin findByEmail(String email);
+
+    List<Admin> findByDeletedFalse();
+
+}
